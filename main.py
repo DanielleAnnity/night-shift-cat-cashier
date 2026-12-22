@@ -1,5 +1,8 @@
 """One Image: a cat working the night shift at a convenience store.
 
+The picture: Mo, a tuxedo cat in the store's teal vest and name tag, half-asleep at
+3 a.m., scans a wedge of cheese for a tiny mouse customer, coffee beside the till.
+
 Copies the stored picture, unchanged, to /output/entry.png (JPEG bytes are accepted
 under that name). OUTPUT_DIR replaces /output for a local run.
 """
@@ -9,12 +12,15 @@ import os
 from pathlib import Path
 
 PICTURE = Path(__file__).resolve().parent / "night-shift-cat.jpg"
-EXPECTED_SHA256 = "7c88ca5f30eec08d7533356234f6ee6e15dc3f7ef9e7347d6e2851e483d8b738"
+EXPECTED_SHA256 = "867c53ca02b2ecd66d332ce4469dddf5f838b1e4283232052b71417eb49eabdd"
+EXPECTED_BYTES = 522_585
 MAX_BYTES = 1_048_576
 
 
 def load_picture() -> bytes:
     data = PICTURE.read_bytes()
+    if len(data) != EXPECTED_BYTES:
+        raise SystemExit(f"night-shift-cat.jpg is {len(data)} bytes, expected {EXPECTED_BYTES}")
     if hashlib.sha256(data).hexdigest() != EXPECTED_SHA256:
         raise SystemExit("night-shift-cat.jpg changed: its sha256 no longer matches")
     return data
